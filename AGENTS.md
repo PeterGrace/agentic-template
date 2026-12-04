@@ -5,6 +5,13 @@
 - Agents exercise judgment within tasks; `tools/agentic/` enforces mechanical safeguards around execution, waiting, review, and merge. A successful script exit is evidence for a transition, not proof that the task is correct.
 - These guidelines define the workflow, not permission to perform external or destructive actions. Obtain the authorization required by the user and execution environment.
 
+# Project-Specific Guidance
+- Keep repository-wide workflow and safety rules in this file. Put detailed language, framework, or subsystem guidance in `.agents/instructions/<topic>.md`, and add a routing entry below with a clear trigger and short synopsis.
+- Before designing, reviewing, or changing an affected area, explicitly read its linked guidance. Load only relevant topics; re-evaluate the routing entries when the task's scope changes. Markdown links are not automatic imports in every harness.
+- **Rust example:** when a task involves Rust design/review, `*.rs`, Cargo manifests/lockfiles, or Rust toolchain configuration, read [Rust guidance](.agents/instructions/rust.md). It demonstrates scoped error-handling, concurrency, and verification guidance; its illustrative rules must be replaced with the adopting repository's chosen policy, not treated as universal Rust requirements.
+- For directory-specific rules, a nested `AGENTS.md` can keep guidance near the subsystem. Follow the harness's instruction precedence and explicitly inspect applicable nested files when they are not automatically loaded. Linked topic guidance supplements the root workflow; it does not authorize bypassing safety or review requirements.
+- When adding a topic, give its file a one-line description, applicability, concrete rules, verification requirements, and links to further detail. If required guidance is missing, incomplete, or conflicts without a clear precedence rule, report the gap before affected work; do not invent policy or silently ignore it.
+
 # Software Design
 - Software changes begin with a specification. Use the `superpowers` family of skills to brainstorm and write plans when available; otherwise follow the same specification-first process explicitly.
 - The unit of planning is an issue in the project's ticketing system or git forge. A task's input is an issue; its output is a Pull Request (PR).
