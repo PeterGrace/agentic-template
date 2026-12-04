@@ -21,9 +21,11 @@
 - **Ready to implement:** scope and acceptance criteria are clear, dependencies are satisfied, the worktree is isolated, required tooling is configured, and the coordinator has authorized execution.
 
 # Tooling Prerequisites
-- Before adopting this workflow, install and configure `tools/agentic/` for the project. Document its forge, base branch, reviewer, required gates, change-specific checks, timeout budgets, and resource-lock policy. Do not assume Rust, GitHub, a particular reviewer bot, or a branch named `main`; confirm the scripts support the chosen environment.
+- This template includes Linux-native `tools/agentic/`. Configure it for the adopting project using `config.example.sh`: gate commands, timeouts, resource locks, base remote/reference, reviewer, cleanup hook, and stack-specific watchdog activity. Linux assumptions are intentional; language, build tools, and forge are not assumed. Only the toolkit self-test gate works without project gate configuration.
+- Detect the intended repository's forge and verify bounded, read-only access to that exact repository before forge-dependent work. For Forgejo, prefer the configured `forgejo-mcp`: confirm repository identity and required issue, PR, review and reply capabilities. A listed server is not proof it responds, and a successful read is not proof of write permission. Never create remote objects as connectivity probes. Follow `tools/agentic/forge-workflow.md` for identity, capability, and integration checks.
 - Use the shared tools instead of private scripts, polling loops, lock wrappers, or direct merge commands. Read `tools/agentic/README.md` for command syntax, configuration, exit codes, and recovery procedures. Keep operational details there rather than duplicating them here.
-- If required tooling is missing or incompatible, report the setup blocker before the affected stage. Do not silently bypass safeguards. Extend shared tooling through an approved task when a capability is missing.
+- GitHub review/merge automation is bundled; Forgejo uses available MCP operations and standard Git, with explicit coordinator verification where automation is missing. Unknown forges require a declared path. Missing capabilities are blockers or explicit user decisions, never silent exemptions. A GitHub API error must not trigger a fallback that bypasses safeguards.
+- Configuration is trusted executable shell code; do not load untrusted task content as configuration. The copied toolkit retains its source AGPLv3 license; see `tools/agentic/README.md` before redistribution.
 - Bound every wait, including external commands and background jobs. Use the harness's completion notifications or bounded waits rather than unbounded polling.
 
 # Stage 2: Implement
@@ -53,7 +55,7 @@
 
 # Stage 4: Review
 - Before requesting review or re-review, fetch and merge the current base branch, resolve conflicts while preserving intended behavior, rerun applicable gates, and push. Do not rebase or force-push shared task branches.
-- Require the configured independent reviewer. Use `tools/agentic/watch-review.sh <pr>` to wait for a review of the current head within a bounded budget. Distinguish that review from a stale review or ordinary comment.
+- Require the configured independent reviewer. On GitHub, use `tools/agentic/watch-review.sh <pr>` to wait for a review of the current head within a bounded budget; it may post the configured retrigger comment, so obtain authorization for that external write. On Forgejo, inspect review evidence through the verified MCP integration and use harness-bounded waits. Distinguish a current-head review from a stale review or ordinary comment; a review's existence is not an approval.
 - Follow the helper's reported state: update a behind or conflicting branch before trying again; investigate a timeout; at the review cap, apply the final-round policy instead of requesting another review.
 - Assess review findings against the code and specification. Address valid findings, explain disagreements, and reply in every inline thread; a top-level summary is not a substitute. Keep the PR description and claims current.
 - Default to at most three review rounds. In rounds one and two, resolve every comment through a fix or reasoned reply. In the final round, fix correctness, security, and data-loss findings; file other findings as linked follow-up issues labelled `review-followup` and reply with their links. Do not request another round by default.
@@ -61,14 +63,15 @@
 - **Ready to integrate:** every review finding has a disposition and thread reply, required fixes are verified, noncritical final-round follow-ups are linked, and no correctness, security, or data-loss blockers remain.
 
 # Stage 5: Integrate
-- The coordinator merges through `tools/agentic/merge-reviewed.sh <pr>`, not a direct forge command. The helper checks review eligibility, replies to reviewer threads, and mergeability, and pins the merge to the inspected head. The coordinator must also confirm required gate evidence applies to that head.
+- On GitHub, the coordinator merges through `tools/agentic/merge-reviewed.sh <pr>`, not a direct forge command. The helper checks review eligibility, replies to reviewer threads, and mergeability, and pins the merge to the inspected head. The coordinator must also confirm required gate evidence applies to that head and review findings are actually resolved.
+- Outside GitHub, preserve the same review and verification obligations using `tools/agentic/forge-workflow.md`. Record repository/PR/base/head identity, review dispositions, current-head gates and an authorized integration procedure with concurrent-update protection. Standard Git cannot prove review closure. If Forgejo MCP lacks a required integration operation, stop for an explicit alternative; do not invoke the GitHub helper or invent a safety-equivalent fallback.
 - At the review cap, the tooling may accept the last review of an earlier head; all final-round fixes still require verification. The cap never excuses unresolved correctness, security, or data-loss blockers.
-- If the helper refuses, inspect the reason and return to the affected stage. Do not bypass the refusal or treat the review-round cap as permission to ignore a failing required check.
+- If a helper refuses or forge evidence is unavailable, inspect the reason and return to the affected stage. Do not bypass the refusal or treat the review-round cap as permission to ignore a failing required check.
 - **Ready to finish:** the forge confirms the PR merged and the merge commit and target branch are known. An attempted merge is not evidence of a completed merge.
 
 # Stage 6: Finish
 - Refresh dependent branches after the merge so later tasks build on the integrated result.
-- Use `tools/agentic/remove-worktree.sh <worktree>` to clean associated build output and remove the completed worktree safely. Do not force removal of dirty worktrees, the main checkout, or worktrees with active processes; investigate a cleanup refusal.
+- After authorization for destructive cleanup, use `tools/agentic/remove-worktree.sh <worktree>` to remove the completed worktree safely. Build cleanup runs only through a configured, bounded hook for worktree-owned resources; no hook means no build cleanup. Do not force removal of dirty worktrees, the main checkout, or worktrees with active processes; investigate a cleanup refusal. Ignored files are refused by default: preserve needed logs and obtain explicit authorization before `--allow-ignored`, which permits their deletion. The process check sees readable working-directory links, not every open resource. Branch deletion also requires verified ancestry or separate explicit authorization.
 - Confirm expected-report entries are cleared and report the merge result, verification evidence, and linked follow-ups. Do not claim cleanup succeeded if resources remain.
 - **Done:** the change is merged, task resources are accounted for, and the issue and handoff accurately describe the delivered result.
 
