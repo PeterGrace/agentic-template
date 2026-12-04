@@ -111,8 +111,6 @@ Tests use throwaway Git repositories, stub forge/build commands and fake clocks 
 
 When a review identifies a new reusable failure class, add a focused regression test and a concise rule to [lessons.md](lessons.md). Keep project domain invariants out of the common lessons; optional examples live in [lessons-technical.md](lessons-technical.md). Validate syntax and rerun affected checks after changes; report failures and retries.
 
-## Provenance and license
+## Provenance
 
 Adapted from `hypotheosis/okf_mcp`, `tools/agentic/`, source revision `67714f421c7cefa00e5b7d4b13e74ab5c3a6cdd7` (https://github.com/hypotheosis/okf_mcp). The extraction replaces project-specific commands, seeding, cleanup and defaults with configuration and adds forge refusal/cleanup regression coverage. Source issue numbers retained in implementation comments explain the safeguards' history.
-
-The copied/adapted toolkit retains the source GNU Affero General Public License v3; see [LICENSE](LICENSE). Do not assume this toolkit has permissive template licensing. Settle the licensing of future redistribution and adaptations explicitly; this notice does not assign a license to unrelated application code.

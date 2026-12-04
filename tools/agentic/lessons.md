@@ -32,4 +32,4 @@ Distilled from okf_mcp's workflow incidents and reviews; implementation-specific
 
 ## Applying lessons
 
-Inspect sibling paths when fixing a pattern, but keep changes within authorized scope; report adjacent findings rather than silently broadening the task. Preserve the underlying failure mechanism when generalizing a rule. Optional technical examples are in [lessons-technical.md](lessons-technical.md); they are not mandatory dependencies. See [README.md](README.md) for provenance and license.
+Inspect sibling paths when fixing a pattern, but keep changes within authorized scope; report adjacent findings rather than silently broadening the task. Preserve the underlying failure mechanism when generalizing a rule. Optional technical examples are in [lessons-technical.md](lessons-technical.md); they are not mandatory dependencies. See [README.md](README.md) for provenance.

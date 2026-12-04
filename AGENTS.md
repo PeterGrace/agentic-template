@@ -25,7 +25,7 @@
 - Detect the intended repository's forge and verify bounded, read-only access to that exact repository before forge-dependent work. For Forgejo, prefer the configured `forgejo-mcp`: confirm repository identity and required issue, PR, review and reply capabilities. A listed server is not proof it responds, and a successful read is not proof of write permission. Never create remote objects as connectivity probes. Follow `tools/agentic/forge-workflow.md` for identity, capability, and integration checks.
 - Use the shared tools instead of private scripts, polling loops, lock wrappers, or direct merge commands. Read `tools/agentic/README.md` for command syntax, configuration, exit codes, and recovery procedures. Keep operational details there rather than duplicating them here.
 - GitHub review/merge automation is bundled; Forgejo uses available MCP operations and standard Git, with explicit coordinator verification where automation is missing. Unknown forges require a declared path. Missing capabilities are blockers or explicit user decisions, never silent exemptions. A GitHub API error must not trigger a fallback that bypasses safeguards.
-- Configuration is trusted executable shell code; do not load untrusted task content as configuration. The copied toolkit retains its source AGPLv3 license; see `tools/agentic/README.md` before redistribution.
+- Configuration is trusted executable shell code; do not load untrusted task content as configuration.
 - Bound every wait, including external commands and background jobs. Use the harness's completion notifications or bounded waits rather than unbounded polling.
 
 # Stage 2: Implement

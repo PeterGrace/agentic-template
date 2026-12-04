@@ -10,7 +10,7 @@
 ## Global Constraints
 
 - Work locally on main as expressly requested; no push or real forge writes.
-- Preserve source AGPLv3 provenance and Linux safety mechanisms.
+- Preserve source provenance and Linux safety mechanisms.
 - Missing configuration/capabilities fail clearly; no API-error downgrade.
 
 ## Review Focus
@@ -30,7 +30,7 @@
 
 ### 2. Explain the workflow
 - [x] Update AGENTS.md; add tooling README, forge workflow, shared brief, common and optional technical lessons.
-- [x] Retain license and source revision; ignore worktree-local logs.
+- [x] Retain source revision; ignore worktree-local logs.
 
 ### 3. Verify and integrate
 - [x] Run full bounded self-tests, syntax/static checks and inspect final diff.

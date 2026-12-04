@@ -27,4 +27,4 @@ Apply only when the project uses the relevant mechanism. These examples generali
 - Destruction callbacks can emit telemetry or reacquire global locks. Avoid giving observers sole ownership of resources whose teardown reenters the observer; test shutdown, not only steady state.
 - Categorize exported telemetry separately from local diagnostics. Audit every producer of potentially sensitive fields, including non-test code after test modules and newly merged code.
 
-Prefer a specific project rule with a reproducible failure over importing this entire list into every task brief. See [README.md](README.md) for source provenance and license.
+Prefer a specific project rule with a reproducible failure over importing this entire list into every task brief. See [README.md](README.md) for source provenance.

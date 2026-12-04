@@ -22,7 +22,7 @@ Carry okf_mcp's hard-earned development safeguards into future projects through 
 
 ## Constraints and non-goals
 
-Linux/Bash 5+ is supported; no cross-platform portability work. No assumed Rust toolchain, particular reviewer or project gate. No live external mutations, CI setup or remote push. Source-derived tooling retains AGPLv3 and provenance; no relicensing is implied.
+Linux/Bash 5+ is supported; no cross-platform portability work. No assumed Rust toolchain, particular reviewer or project gate. No live external mutations, CI setup or remote push. Retain source provenance. The source license holder authorized omitting the duplicated license; no new license is selected here.
 
 ## Validation
 
